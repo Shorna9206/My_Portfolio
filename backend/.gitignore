@@ -4,3 +4,10 @@ serviceAccountKey.json
 *.log
 backend/.env
 backend/serviceAccountKey.json
+
+# Firebase credentials
+backend/serviceAccountKey.json
+backend/serviceAccountKey.json.json
+backend/*.json
+.env
+.env.*
