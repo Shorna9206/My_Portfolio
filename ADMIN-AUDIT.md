@@ -2,7 +2,7 @@
 
 The uploaded `admin.zip` was reviewed before adapting the CMS for Rokeya Shorna.
 
-## Findings
+
 
 1. **Credential exposure:** the archive contains a populated `.env` and a valid Firebase Admin service-account JSON containing a private key. These files are not copied into this project. Treat the uploaded service-account key as exposed and rotate/revoke it in Firebase Console, then use a fresh key only in the backend host's secret environment.
 2. **Frontend secret boundary:** the reference admin archive includes `firebase-admin` as a browser-app dependency. Firebase Admin SDK must run only in the server/backend, never in a Vite browser bundle.
