@@ -1,9 +1,14 @@
 node_modules/
+**/node_modules/
 dist/
+**/dist/
 .env
 .env.*
 !.env.example
 serviceAccountKey.json
 **/serviceAccountKey.json
-npm-debug.log*
+*.pem
+*.log
 .DS_Store
+.vscode/
+.wrangler/
