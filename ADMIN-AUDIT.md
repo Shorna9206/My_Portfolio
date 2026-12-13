@@ -1,6 +1,6 @@
 # Reference Admin ZIP — Audit Notes
 
-The uploaded `admin.zip` was reviewed before adapting the CMS for Rokeya Shorna.
+The uploaded `admin.zip`  was reviewed before adapting the CMS for Rokeya Shorna.
 
 
 
