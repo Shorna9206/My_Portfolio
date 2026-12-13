@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const dotenv = require('dotenv');
 const admin = require('firebase-admin');
 
-// Always load backend/.env
+// Load backend/.env
 const backendDir = path.resolve(__dirname, '..');
 dotenv.config({ path: path.join(backendDir, '.env') });
 
@@ -19,8 +19,8 @@ async function setAdmin() {
   try {
     let serviceAccount;
 
-    // Prefer the downloaded Firebase service account file
     const configuredPath = process.env.FIREBASE_SERVICE_ACCOUNT_PATH;
+
     const serviceAccountPath = configuredPath
       ? path.resolve(backendDir, configuredPath)
       : path.join(backendDir, 'serviceAccountKey.json');
@@ -35,13 +35,20 @@ async function setAdmin() {
       );
     } else {
       throw new Error(
-        'Firebase service account not found. Add backend/serviceAccountKey.json'
+        'Firebase service account not found. Configure FIREBASE_SERVICE_ACCOUNT_PATH or FIREBASE_SERVICE_ACCOUNT_JSON.'
       );
     }
 
-    if (!serviceAccount.project_id || !serviceAccount.private_key || !serviceAccount.client_email) {
+    if (
+      !serviceAccount.project_id ||
+      !serviceAccount.private_key ||
+      !serviceAccount.client_email
+    ) {
       throw new Error('Invalid Firebase Service Account JSON.');
     }
+
+    serviceAccount.private_key =
+      serviceAccount.private_key.replace(/\\n/g, '\n');
 
     if (!admin.apps.length) {
       admin.initializeApp({
@@ -49,16 +56,13 @@ async function setAdmin() {
       });
     }
 
-    // Find existing Firebase Authentication user
     const user = await admin.auth().getUserByEmail(email);
 
-    // Preserve existing custom claims
     await admin.auth().setCustomUserClaims(user.uid, {
       ...(user.customClaims || {}),
       admin: true,
     });
 
-    // Save admin record in Firestore
     await admin.firestore()
       .collection('admins')
       .doc(user.uid)
@@ -76,8 +80,6 @@ async function setAdmin() {
     console.log(`UID: ${user.uid}`);
     console.log('Role: admin');
     console.log('\nSign out and sign in again.');
-    
-    process.exitCode = 0;
 
   } catch (error) {
     console.error('\nADMIN SETUP FAILED:');
