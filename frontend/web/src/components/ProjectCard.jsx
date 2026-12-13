@@ -17,7 +17,7 @@ export default function ProjectCard({ project, index }) {
       transition={{ type: "spring", stiffness: 260, damping: 22 }}
     >
       <div className="project-media">
-        <img src={project.image} alt={project.title}/>
+        <img src={project.images?.[0] || project.image} alt={project.title}/>
         <span className="project-index">0{index+1}</span>
         <span className="project-view">VIEW <ArrowUpRight size={18}/></span>
       </div>
