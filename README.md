@@ -18,17 +18,18 @@ Rokeya-Khatun-Shorna-Portfolio/
 
 The starter content is based on the supplied Rokeya Shorna portfolio/CV data: profile and contact, M.Sc/B.Sc education, four professional roles, four projects, skills, two publications, awards, workshops, leadership/volunteering, references, coursework and interests. Existing portrait and project illustration assets are retained.
 
-The home hero now uses a larger, clear portrait aligned on the right. The image URL is editable in Admin → Profile (`image`) and can be replaced using the Cloudinary uploader.
+The hero photo is editable in Admin → Profile & contact → Hero photo.
 
-## Admin capabilities
+## Admin capabilities (v5)
 
-- Firebase email/password sign-in, Google sign-in and password reset.
-- Protected API access using Firebase ID tokens and the `admin: true` custom claim.
-- Edit profile/contact, education, experience, projects, skills, publications, awards, workshops, leadership, references, coursework and interests.
-- Upload images through server-signed Cloudinary uploads; paste the returned secure URL into the relevant content field.
-- Visitor message inbox: read, mark as read/unread, and delete enquiries.
-- Publish updates to Firestore; the public website refreshes published content automatically.
-- JSON editor validates object/array structure before saving. Keep field names consistent with the existing schema.
+- Firebase email/password + Google sign-in, protected by the `admin: true` claim.
+- Edit **every** section; add, duplicate, reorder, delete; mark any item **Draft (hidden)** or **Published**.
+- Multiple images for Projects and Research (drag & drop, reorder, cover image); optional images for awards, workshops, leadership, experience and education.
+- **Save draft** (private) → **Publish** (live). Draft items never leave the server.
+- Try the admin UI without any setup: in `frontend/admin` run `VITE_DEMO_MODE=true npm run dev` (data stays in your browser).
+- Image uploads need the Cloudinary variables in `backend/.env`; without them you can still paste image links.
+
+See `CHANGELOG-v5.md` for everything that changed.
 
 ## Technology
 
