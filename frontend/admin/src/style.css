@@ -175,3 +175,5 @@ textarea{resize:vertical;line-height:1.55}
   .list-layout{grid-template-columns:1fr}.list-layout.has-sel .list-pane{display:none}.list-layout:not(.has-sel) .detail-pane{display:none}.list-pane{position:static;max-height:none}.back-btn{display:inline-flex}
 }
 @media(max-width:560px){.hide-xs{display:none}.topbar{gap:8px}.top-title h1{font-size:18px}.state{font-size:11px;padding:3px 9px}.login{grid-template-columns:1fr}.login-art{min-height:240px;padding:30px 24px}.login-foot{display:none}.login-copy h1{font-size:2.4rem}}
+
+.cmd{background:var(--input);border:1px solid var(--line2);border-radius:9px;padding:12px 14px;margin:12px 0;font:13px/1.6 ui-monospace,Menlo,monospace;color:var(--accent);overflow:auto}

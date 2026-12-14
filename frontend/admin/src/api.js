@@ -7,10 +7,15 @@ export const DEMO = import.meta.env.DEV && import.meta.env.VITE_DEMO_MODE === "t
 
 async function request(path, options = {}, user) {
   const token = user ? await user.getIdToken() : "";
-  const res = await fetch(`${API_URL}${path}`, {
-    ...options,
-    headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}), ...(options.headers || {}) },
-  });
+  let res;
+  try {
+    res = await fetch(`${API_URL}${path}`, {
+      ...options,
+      headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}), ...(options.headers || {}) },
+    });
+  } catch {
+    throw new Error(`NETWORK:${API_URL}`);
+  }
   const payload = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(payload.error || `Request failed (${res.status})`);
   return payload;
