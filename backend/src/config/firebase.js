@@ -1,16 +1,35 @@
 import 'dotenv/config';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import admin from 'firebase-admin';
+
+const backendDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+
+// Service account can come from (1) FIREBASE_SERVICE_ACCOUNT_JSON (single-line JSON, best for hosting),
+// (2) a file at FIREBASE_SERVICE_ACCOUNT_PATH, or (3) backend/serviceAccountKey.json (easiest locally).
+function loadServiceAccount() {
+  const raw = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
+  if (raw && raw.trim()) {
+    try { return JSON.parse(raw.trim().replace(/^'|'$/g, '')); }
+    catch { throw new Error('FIREBASE_SERVICE_ACCOUNT_JSON is not valid JSON. Paste the whole key on ONE line, or use backend/serviceAccountKey.json instead.'); }
+  }
+  const file = process.env.FIREBASE_SERVICE_ACCOUNT_PATH
+    ? path.resolve(backendDir, process.env.FIREBASE_SERVICE_ACCOUNT_PATH)
+    : path.join(backendDir, 'serviceAccountKey.json');
+  if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf8'));
+  throw new Error('No Firebase service account found. Put your downloaded key at backend/serviceAccountKey.json (or set FIREBASE_SERVICE_ACCOUNT_JSON).');
+}
 
 let firebaseAdmin = null;
 let firestore = null;
 try {
-  const raw = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
-  if (!raw) throw new Error('FIREBASE_SERVICE_ACCOUNT_JSON is missing');
-  const serviceAccount = JSON.parse(raw);
+  const serviceAccount = loadServiceAccount();
   if (serviceAccount.private_key) serviceAccount.private_key = serviceAccount.private_key.replace(/\\n/g, '\n');
   if (!admin.apps.length) admin.initializeApp({ credential: admin.credential.cert(serviceAccount) });
   firebaseAdmin = admin;
   firestore = admin.firestore();
+  console.log(`[Firebase Admin] connected to project "${serviceAccount.project_id}"`);
 } catch (error) {
   console.error(`[Firebase Admin] ${error.message}`);
 }

@@ -117,7 +117,20 @@ function Studio({ user }) {
   const title = active === "overview" ? "Overview" : active === "messages" ? "Messages" : section?.label;
   const desc = active === "overview" ? "Your portfolio at a glance." : active === "messages" ? "Enquiries sent through your contact form." : section?.description;
 
-  if (loadError) return <div className="center-screen"><div className="card pad narrow"><AlertTriangle /><h2>Could not load your content</h2><p className="muted">{loadError}</p><button className="btn primary" onClick={load}>Try again</button><button className="btn" onClick={() => signOut(auth)}>Sign out</button></div></div>;
+  if (loadError) {
+    const net = loadError.startsWith("NETWORK:");
+    return <div className="center-screen"><div className="card pad narrow"><AlertTriangle />
+      <h2>{net ? "Backend API is not running" : "Could not load your content"}</h2>
+      {net ? <>
+        <p className="muted">The admin panel could not reach the API at <code>{loadError.slice(8)}</code>. Start the backend, then press “Try again”:</p>
+        <pre className="cmd">{"cd backend\nnpm install\nnpm run dev"}</pre>
+        <p className="muted small-t">The backend needs <code>backend/.env</code> with your Firebase service account (see README). If the API is deployed, check that <code>VITE_API_URL</code> in <code>frontend/admin/.env</code> points to it and that <code>CLIENT_ORIGINS</code> includes this admin address.</p>
+      </> : <>
+        <p className="muted">{loadError}</p>
+        {/not configured/i.test(loadError) && <p className="muted small-t">The backend is running but has no Firebase key. Download a service-account key from Firebase Console → Project settings → Service accounts → Generate new private key, save it as <code>backend/serviceAccountKey.json</code>, then restart the backend (<code>npm run dev</code>).</p>}
+      </>}
+      <button className="btn primary" onClick={load}>Try again</button><button className="btn" onClick={() => signOut(auth)}>Sign out</button></div></div>;
+  }
   if (!content) return <div className="center-screen"><div className="spinner" /> Loading your portfolio…</div>;
 
   const state = dirty ? ["dirty", "Unsaved changes"] : unpublished ? ["draft", meta.never ? "Not published yet" : "Draft saved · not live"] : ["live", "Live · up to date"];
