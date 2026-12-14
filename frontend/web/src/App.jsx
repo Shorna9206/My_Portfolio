@@ -3,6 +3,7 @@ import { Routes, Route, useLocation } from "react-router-dom";
 import { ContentProvider } from "./context/ContentContext";
 import useLenis from "./hooks/useLenis";
 import useReveal from "./hooks/useReveal";
+import useCardEffects from "./hooks/useCardEffects";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ScrollProgress from "./components/ScrollProgress";
@@ -13,6 +14,7 @@ function Layout({ theme, setTheme }) {
   const { pathname } = useLocation();
   useLenis();
   useReveal(pathname);
+  useCardEffects();
   useEffect(() => { window.scrollTo({ top: 0, behavior: "instant" }); }, [pathname]);
   return <>
     <ScrollProgress /><Navbar theme={theme} setTheme={setTheme} />

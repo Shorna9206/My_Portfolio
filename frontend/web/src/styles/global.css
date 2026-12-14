@@ -44,8 +44,9 @@ em{font-family:var(--font-display);font-style:italic;font-weight:500;color:var(-
 h1,h2,h3,h4{font-family:var(--font-display);font-weight:500;letter-spacing:-.025em;line-height:1.1;margin:0;text-wrap:balance}
 
 /* Reveal */
-[data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+[data-reveal]{opacity:0;transform:translateY(34px) scale(.97);transition:opacity .75s ease var(--stagger,0ms),transform .9s cubic-bezier(.2,.7,.2,1) var(--stagger,0ms)}
 [data-reveal].in{opacity:1;transform:none}
+.section-title[data-reveal],h2[data-reveal],.large-muted[data-reveal]{transform:translateY(22px)}
 .page{animation:pageIn .5s ease both}
 @keyframes pageIn{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){[data-reveal]{opacity:1;transform:none;transition:none}.page,.hero-in{animation:none!important}.marquee-track{animation:none!important}}
@@ -331,3 +332,51 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:500;letter-spacing:-.025
   .nav-wrap,.footer,.scroll-progress,.resume-actions,.page-hero{display:none!important}
   .resume-sheet{box-shadow:none;width:100%;margin:0;padding:0}.resume-section,.resume-entry{break-inside:avoid}.container{width:100%}
 }
+
+/* ============ Card animations ============ */
+/* cursor-follow glow */
+.spot{position:relative}
+.quick-grid article,.journey-grid article,.info-tile,.skill-block,.award-grid>div,.workshop-grid article,.about-card,.timeline article,.reference-list article,.service-list article,.publication-list article,.experience-item,.contact-form{position:relative;isolation:isolate}
+.spot::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .35s;border-radius:inherit;
+  background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--accent) 16%,transparent),transparent 65%)}
+.spot:hover::before{opacity:1}
+/* grid cards: lift + accent underline sweep */
+.quick-grid article,.journey-grid article,.skill-block,.award-grid>div{transition:background .3s,transform .4s cubic-bezier(.2,.7,.2,1)}
+.quick-grid article::after,.journey-grid article::after,.skill-block::after,.info-tile::after,.award-grid>div::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.quick-grid article:hover::after,.journey-grid article:hover::after,.skill-block:hover::after,.info-tile:hover::after,.award-grid>div:hover::after{transform:scaleX(1)}
+.quick-grid article:hover,.journey-grid article:hover,.skill-block:hover{transform:translateY(-4px)}
+.quick-grid svg{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.quick-grid article:hover svg{transform:translateY(-3px) rotate(-8deg) scale(1.12)}
+.journey-grid span,.skill-no,.tile-top span,.publication-list article>span,.service-list article>span{display:inline-block;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.journey-grid article:hover span,.skill-block:hover .skill-no,.info-tile:hover .tile-top span,.publication-list article:hover>span,.service-list article:hover>span{transform:translateX(6px) scale(1.15)}
+.info-tile{overflow:hidden}.info-tile:hover{box-shadow:0 22px 50px rgba(0,0,0,.18)}
+.tile-img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}.info-tile:hover .tile-img{transform:scale(1.05)}
+/* timeline dot that grows on hover */
+.timeline article{padding-left:26px;transition:padding .35s}
+.timeline article::before{content:"";position:absolute;left:0;top:34px;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent-soft);transition:box-shadow .4s,transform .4s}
+.timeline article:hover{padding-left:34px}.timeline article:hover::before{box-shadow:0 0 0 7px var(--accent-soft);transform:scale(1.15)}
+/* lists with row slide */
+.award-grid>div:hover,.workshop-grid article:hover{background-color:var(--surface2)}
+.workshop-grid article{transition:background-color .3s}.workshop-grid article:hover span{transform:translateX(4px)}.workshop-grid span{transition:transform .3s}
+.experience-item{transition:padding .4s cubic-bezier(.2,.7,.2,1)}.experience-item:hover{padding-left:14px}
+.publication-list article{transition:padding .4s}.publication-list article:hover{padding-left:12px}
+.reference-list article{transition:padding .3s}.reference-list article:hover{padding-left:10px}
+.about-photo img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}.about-photo:hover img{transform:scale(1.03) rotate(-.6deg)}
+.about-photo{animation:floaty 7s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-8px)}}
+/* project cards: tilt + shine + staggered image zoom */
+.project-media{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;will-change:transform;transition:transform .25s ease-out,box-shadow .45s,border-color .3s}
+.project-card:hover .project-media{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px)}
+.project-media::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%);transform:translateX(-120%);transition:transform .9s ease}
+.project-card:hover .project-media::after{transform:translateX(120%)}
+.project-info h3{background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 1px no-repeat;transition:background-size .5s,color .3s;display:inline}
+.project-card:hover .project-info h3{background-size:100% 1px;color:var(--accent)}
+.project-index{transition:transform .4s}.project-card:hover .project-index{transform:translateX(5px)}
+/* gallery thumbs: gentle zoom */
+.gallery img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}.gallery button:hover img{transform:scale(1.07)}
+/* tags pop */
+.tags span{transition:transform .25s,color .2s,border-color .2s,background .2s}.tags span:hover{transform:translateY(-2px);background:var(--accent-soft)}
+/* hero chips float */
+.hero-chips li{animation:chipFloat 6s ease-in-out infinite}.hero-chips li:nth-child(2){animation-delay:-2s}.hero-chips li:nth-child(3){animation-delay:-4s}
+@keyframes chipFloat{50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.about-photo,.hero-chips li{animation:none}.project-media,.project-card:hover .project-media{transform:none}.project-media::after{display:none}}
+@media(hover:none){.project-media{transform:none!important}}
