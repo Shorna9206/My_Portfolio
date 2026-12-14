@@ -22,11 +22,12 @@ app.use(cors({
   },
   credentials: false
 }));
-app.use(express.json({ limit: '2mb' }));
+app.use(express.json({ limit: '4mb' }));
 app.use('/api', rateLimit({ windowMs: 15 * 60 * 1000, limit: 300, standardHeaders: 'draft-7', legacyHeaders: false }));
 app.get('/api/health', (_req, res) => res.json({
   status: 'ok', service: 'rokeya-portfolio-api',
-  firebase: firestore ? 'configured' : 'not-configured'
+  firebase: firestore ? 'configured' : 'not-configured',
+  cloudinary: (process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_API_KEY && process.env.CLOUDINARY_API_SECRET) ? 'configured' : 'not-configured'
 }));
 app.use('/api/portfolio', portfolioRoutes);
 app.use('/api/messages', messagesRoutes);
